@@ -1,0 +1,8 @@
+{
+  "services": [],
+  "build": {
+    "cpus": 2,
+    "memoryGB": 4,
+    "storageGB": 20
+  }
+}
