@@ -1,7 +1,6 @@
 #pragma once
 
 #include "cpptest/cpptest.hpp"
-
 #include "typecheck/GenericTypeGenerator.hpp"
 #include "typecheck/TypeManager.hpp"
 
