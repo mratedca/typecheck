@@ -825,4 +825,13 @@ NEW_TEST(ConstraintTest, SolveArrayFromLiteralElements) {
     CPPTEST_EXPECT_EQ(resolvedArray.generic().type_params(0).generic().name(), "int");
 }
 
+NEW_TEST(ConstraintTest, DebugStringOfOverloadWithoutType) {
+    typecheck::Constraint::Overload overload;
+    CPPTEST_ASSERT_FALSE(overload.has_type());
+    CPPTEST_EXPECT_EQ(overload.ShortDebugString().find("\"type\""), std::string::npos);
+
+    overload.mutable_type();
+    CPPTEST_ASSERT_THAT(overload.ShortDebugString().find("\"type\"") != std::string::npos);
+}
+
 CPPTEST_END_CLASS(ConstraintTest)
