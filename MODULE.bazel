@@ -29,7 +29,7 @@ bazel_dep(name = "fcpp")
 git_override(
     module_name = "fcpp",
     remote = "https://github.com/mratedca/fcpp",
-    commit = "9375d6bf89a5072df9702708861a76cf65672866")
+    commit = "aae136b47cd350ef257b3887ec966cfdb22117ae")
 
 bazel_dep(name = "constraint")
 git_override(
