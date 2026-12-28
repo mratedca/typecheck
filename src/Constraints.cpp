@@ -292,7 +292,9 @@ auto typecheck::Constraint::Overload::ShortDebugString() const -> std::string {
     out += "{ ";
     out += "\"returnVar\": " + this->_returnVar.ShortDebugString() + ", ";
     out += "\"functionID\": " + std::to_string(this->_functionID) + ", ";
-    out += "\"type\": " + this->_type->ShortDebugString() + ", ";
+    if (this->_type.has_value()) {
+        out += "\"type\": " + this->_type->ShortDebugString() + ", ";
+    }
     out += "\"argVars\": [";
     for (const auto& arg : this->_argVars) {
         out += (arg.ShortDebugString() + (!(arg == this->_argVars.at(this->_argVars.size() - 1)) ? ", " : " "));
