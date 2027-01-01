@@ -3,6 +3,6 @@
   "build": {
     "cpus": 2,
     "memoryGB": 4,
-    "storageGB": 20
+    "storageGB": 33
   }
 }
