@@ -52,13 +52,13 @@ bazel_dep(name = "googletest", version = "1.17.0")
 
 # --- CI: hermetic LLVM toolchain + RBE platform support ---
 
-# Hermetic LLVM toolchain for Linux, the same module and version as mratedca/runtime. It brings
+# Hermetic LLVM toolchain for Linux, the way we do it. It brings
 # its own libc headers and startup files as well as libc++, so a build needs no -dev package on
 # the machine. Binaries target glibc 2.28 (the module's default) and run on any newer one.
 # Not a dev_dependency: the module's extension fails on a dev-only use. It registers nothing by
 # itself; .bazelrc does, so a repository that depends on this one keeps its own toolchain.
 # No toolchain.exec() or toolchain.target() here: the extension joins those of every module in the
-# graph, and the same one twice is an error. mratedca/runtime declares them.
+# graph, and the same one twice is an error. With none, it covers every platform it supports.
 bazel_dep(name = "llvm", version = "0.8.16")
 
 toolchain = use_extension("@llvm//extensions:toolchain.bzl", "toolchain")
