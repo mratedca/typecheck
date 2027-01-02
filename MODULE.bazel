@@ -52,16 +52,19 @@ bazel_dep(name = "googletest", version = "1.17.0")
 
 # --- CI: hermetic LLVM toolchain + RBE platform support ---
 
-bazel_dep(name = "toolchains_llvm", version = "1.7.0", dev_dependency = True)
+# Hermetic LLVM toolchain for Linux, the same module and version as mratedca/runtime. It brings
+# its own libc headers and startup files as well as libc++, so a build needs no -dev package on
+# the machine. Binaries target glibc 2.28 (the module's default) and run on any newer one.
+# Not a dev_dependency: the module's extension fails on a dev-only use. It registers nothing by
+# itself; .bazelrc does, so a repository that depends on this one keeps its own toolchain.
+bazel_dep(name = "llvm", version = "0.8.16")
 
-LLVM_VERSION = "21.1.8"
-
-llvm_toolchain_ext = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
-llvm_toolchain_ext.toolchain(
-    name = "llvm_toolchain",
-    llvm_version = LLVM_VERSION,
-)
-use_repo(llvm_toolchain_ext, "llvm_toolchain", "llvm_toolchain_llvm")
+toolchain = use_extension("@llvm//extensions:toolchain.bzl", "toolchain")
+toolchain.exec(arch = "x86_64", os = "linux")
+toolchain.exec(arch = "aarch64", os = "linux")
+toolchain.target(arch = "x86_64", os = "linux")
+toolchain.target(arch = "aarch64", os = "linux")
+use_repo(toolchain, "llvm_toolchains")
 
 # cppnotstdlib depends on hedron_compile_commands through a git_override, which only the root
 # module's overrides can satisfy.

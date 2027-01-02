@@ -2,8 +2,8 @@ build --enable_platform_specific_config
 
 # Register the hermetic LLVM toolchain on linux/windows only (not macOS, where
 # registering it breaks Apple/iOS builds). Targets carry -std=c++20 via copts.
-common:linux --extra_toolchains=@llvm_toolchain//:all
-common:windows --extra_toolchains=@llvm_toolchain//:all
+common:linux --extra_toolchains=@llvm_toolchains//:all
+common:windows --extra_toolchains=@llvm_toolchains//:all
 
 build:ci --build_metadata=ROLE=CI
 build:ci --bes_results_url=https://app.buildbuddy.io/invocation/
