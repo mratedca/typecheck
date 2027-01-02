@@ -21,9 +21,7 @@
           git
           clang-tools
         ]
-        # A C++ compiler to try things with outside Bazel: `clang++ -std=c++20 x.cpp`. The same
-        # LLVM major and libc++ as the Bazel toolchain, which does not use this one. Linux only:
-        # a Mac uses Xcode's.
+        # For experiments; Bazel does not use it.
         ++ lib.optionals stdenv.hostPlatform.isLinux [ llvmPackages_22.libcxxClang ];
       };
     });
