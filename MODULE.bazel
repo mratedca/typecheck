@@ -52,16 +52,11 @@ bazel_dep(name = "googletest", version = "1.17.0")
 
 # --- CI: hermetic LLVM toolchain + RBE platform support ---
 
-bazel_dep(name = "toolchains_llvm", version = "1.7.0", dev_dependency = True)
+# Not a dev_dependency, and no toolchain.exec() or .target(): both break the module graph.
+bazel_dep(name = "llvm", version = "0.8.16")
 
-LLVM_VERSION = "21.1.8"
-
-llvm_toolchain_ext = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
-llvm_toolchain_ext.toolchain(
-    name = "llvm_toolchain",
-    llvm_version = LLVM_VERSION,
-)
-use_repo(llvm_toolchain_ext, "llvm_toolchain", "llvm_toolchain_llvm")
+toolchain = use_extension("@llvm//extensions:toolchain.bzl", "toolchain")
+use_repo(toolchain, "llvm_toolchains")
 
 # cppnotstdlib depends on hedron_compile_commands through a git_override, which only the root
 # module's overrides can satisfy.
